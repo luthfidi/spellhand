@@ -12,7 +12,6 @@ function range(from: number, to: number): string {
 }
 
 // C0 + C1 control characters (incl. bidi overrides that could spoof identity).
-// eslint-disable-next-line no-control-regex
 const CONTROL_CHARS = new RegExp(`[${range(0x00, 0x1f)}${range(0x7f, 0x9f)}]`, "gu");
 
 // Zero-width joiners, bidi overrides, BOM, word joiners, variation selectors.

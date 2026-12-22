@@ -23,8 +23,11 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   const apply = (next: Theme) => {
     setTheme(next);
+    // Runs on click only, so writing to the document here is safe.
+    /* eslint-disable react-hooks/immutability */
     document.documentElement.dataset.theme = next;
     document.cookie = `${THEME_COOKIE}=${next};path=/;max-age=${60 * 60 * 24 * 365};samesite=lax`;
+    /* eslint-enable react-hooks/immutability */
   };
 
   return (

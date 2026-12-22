@@ -49,8 +49,8 @@ export function LetterImage({
     );
   }
 
-  // eslint-disable-next-line @next/next/no-img-element
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={letterImageSrc(letter)}
       alt={alt ?? `Hand shape for the letter ${letter}`}
