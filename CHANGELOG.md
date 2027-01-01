@@ -4,6 +4,8 @@ What changed and why, newest first.
 
 ## 2027-01-02
 
+- **Help when no hand is seen**: after six seconds the instruction suggests more light instead of repeating itself.
+- Lint, types, tests and the build now run on GitHub for every push. Security headers allow the camera for this site only.
 - **The screen stays on during a drill.** Nobody touches the phone while signing, so it used to dim and lock.
 - **Back goes back** to the page you came from, and moving through practice letters no longer fills the browser history.
 - **A real app icon** in the sizes Android and iOS ask for (the old one depended on whichever serif the phone had), and a link preview that shows the tracked hand. Every page now has its own title and description in previews.

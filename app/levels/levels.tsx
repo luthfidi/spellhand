@@ -39,7 +39,7 @@ export function Levels() {
               note={t("words", { count: LEVELS[n].words.length })}
               best={best[n] === undefined ? null : t("best", { pct: best[n] })}
             >
-              <span className="font-display text-2xl italic leading-tight tracking-[0.12em] sm:text-3xl">
+              <span className="font-display text-[min(1.5rem,6vw)] italic leading-tight tracking-[0.08em] sm:text-3xl">
                 {LEVELS[n].newLetters.join("\u200a ")}
               </span>
             </Row>

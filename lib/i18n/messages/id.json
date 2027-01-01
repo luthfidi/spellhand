@@ -115,7 +115,8 @@
     "unsupported_title": "Browser ini tidak bisa membuka kamera.",
     "unsupported_body": "Buka halaman ini di Chrome atau Safari. Browser di dalam aplikasi lain sering memblokir kamera.",
     "failed_title": "Pelacak tangan gagal dimuat.",
-    "failed_body": "Cek koneksi internetmu, lalu coba lagi."
+    "failed_body": "Cek koneksi internetmu, lalu coba lagi.",
+    "place_help": "Tangan belum terlihat. Cari tempat yang lebih terang."
   },
   "not_found": {
     "title": "Tidak ada apa-apa di sini.",

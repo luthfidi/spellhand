@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { Hand } from "@/lib/hooks/use-hand";
 import type { LetterCode } from "@/lib/letters";
@@ -11,7 +11,12 @@ import clsx from "clsx";
 import { CameraNotice } from "./camera-notice";
 import { drawHand } from "./draw-hand";
 
-type Message = Hint | "place" | "hold";
+/** How long "hold up your hand" may go unanswered before offering help. */
+const HELP_MS = 6000;
+
+const PLAIN = ["place", "place_help", "hold"] as const;
+type Message = Hint | (typeof PLAIN)[number];
+const isPlain = (m: Message): m is (typeof PLAIN)[number] => (PLAIN as readonly string[]).includes(m);
 
 /**
  * The camera half of every drill. Watches one letter at a time, draws the hand,
@@ -64,9 +69,18 @@ export function HandCamera({
 
     // The hold moves every frame, so it skips React.
     holdRef.current?.style.setProperty("scale", `${after.held} 1`);
-    setMessage(!after.hand ? "place" : after.held > 0 || !after.hint ? "hold" : after.hint);
+    setMessage((shown) => {
+      if (!after.hand) return shown === "place_help" ? shown : "place";
+      return after.held > 0 || !after.hint ? "hold" : after.hint;
+    });
     if (before.held < 1 && after.held === 1) onMatch();
   });
+
+  useEffect(() => {
+    if (state !== "running" || message !== "place") return;
+    const timer = setTimeout(() => setMessage("place_help"), HELP_MS);
+    return () => clearTimeout(timer);
+  }, [state, message]);
 
   const text =
     done ??
@@ -74,7 +88,7 @@ export function HandCamera({
       ? t("loading")
       : state !== "running"
         ? null
-        : message === "place" || message === "hold"
+        : isPlain(message)
           ? t(message)
           : tHints(message));
 

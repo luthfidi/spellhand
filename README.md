@@ -4,7 +4,7 @@
 
 **Live:** [spellhand.vercel.app](https://spellhand.vercel.app) · **License:** [MIT](LICENSE)
 
----
+![Three phone screens: the homepage with a hand spelling FLOW, a drill where the wrong fingers are gray, and the letters of level 2](.github/screens.webp)
 
 ## Why
 

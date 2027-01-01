@@ -15,10 +15,10 @@ export function Reference({ letter, hand }: { letter: LetterCode; hand: Hand }) 
         <HandSign letter={letter} hand={hand} priority className="max-h-full" />
       </div>
       <div className="min-w-0 flex-[2] landscape:flex landscape:flex-none landscape:items-center landscape:gap-6">
-        <p aria-hidden className="font-display text-8xl italic leading-[0.8] sm:text-9xl">
+        <p aria-hidden className="font-display text-[min(6rem,13svh)] italic leading-[0.85] sm:text-[min(8rem,15svh)]">
           {letter}
         </p>
-        <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-bone-2 landscape:mt-0">{t(letter)}</p>
+        <p className="mt-[2svh] max-w-[34ch] text-sm leading-normal text-bone-2 landscape:mt-0">{t(letter)}</p>
       </div>
     </section>
   );
