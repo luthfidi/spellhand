@@ -1,4 +1,4 @@
-import { LETTERS, type LetterCode } from "./letters";
+import { LETTERS, type LetterCode } from "./letters.ts";
 
 export type LevelNumber = 1 | 2 | 3 | 4;
 
@@ -24,7 +24,7 @@ export const LEVELS: Record<LevelNumber, LevelDef> = {
     number: 1,
     pool: poolUpTo(1),
     newLetters: lettersFor(1),
-    words: ["ACE", "BOY", "COW", "OWL", "CAVE", "CLAY"],
+    words: ["ACE", "YOU", "COW", "OWL", "CAVE", "CLUB"],
   },
   2: {
     number: 2,

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { m, AnimatePresence } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
-import { translateHint } from "@/lib/i18n/hints";
 import type { Locale } from "@/lib/i18n/config";
 import { LocaleToggle } from "@/components/locale-toggle";
 import { LandmarkOverlay } from "@/components/camera/landmark-overlay";
@@ -13,15 +12,13 @@ import { SubCheckPanel } from "@/components/debug/sub-check-panel";
 import { ConfidenceDisplay } from "@/components/feedback/confidence-display";
 import { LockedRing } from "@/components/feedback/locked-ring";
 import { useHandLandmarker } from "@/lib/mediapipe/use-hand-landmarker";
-import { classifyAgainstTarget } from "@/lib/recognition/classify";
+import { accuracy, checkLetter, type Check } from "@/lib/recognition/rules";
 import { LEVELS, type LevelNumber } from "@/lib/levels";
 import type { LetterCode } from "@/lib/letters";
-import type { SubCheck } from "@/lib/recognition/types";
 import type { Hand } from "@/lib/hooks/use-hand-preference";
 import {
   CELEBRATE_HOLD_MS,
   DECAY_PER_SEC,
-  NOT_IMPLEMENTED_AUTO_ADVANCE_MS,
   PROGRESS_LOCK,
   SKIP_OFFER_MS_PLAY as SKIP_OFFER_MS,
   SUSTAIN_PER_SEC,
@@ -46,6 +43,7 @@ export function PlayStage({
 }) {
   const t = useTranslations("play");
   const tCamera = useTranslations("camera");
+  const tHints = useTranslations("hints");
   const locale = useLocale() as Locale;
   const level = LEVELS[levelNumber];
 
@@ -63,8 +61,8 @@ export function PlayStage({
   const [score, setScore] = useState({ correct: 0, attempted: 0 });
   const [celebrate, setCelebrate] = useState(false);
   const [complete, setComplete] = useState(false);
-  const [subChecks, setSubChecks] = useState<SubCheck[] | null>(null);
-  const [confidence, setConfidence] = useState(0);
+  const [checks, setChecks] = useState<Check[] | null>(null);
+  const confidence = accuracy(checks);
   const [skipOffered, setSkipOffered] = useState(false);
 
   const word = level.words[wordIndex];
@@ -123,34 +121,23 @@ export function PlayStage({
     const now = detection.timestamp;
     const dt = lastTsRef.current == null ? 0.04 : Math.min((now - lastTsRef.current) / 1000, 0.2);
     lastTsRef.current = now;
-    const { result } = classifyAgainstTarget(detection, targetLetter);
-    setSubChecks(result.subChecks ?? null);
-    setConfidence(result.confidence);
-    if (result.notImplemented) {
-      setHint(t("hint_skipping"));
-      const timer = setTimeout(advance, NOT_IMPLEMENTED_AUTO_ADVANCE_MS);
-      return () => clearTimeout(timer);
-    }
-    if (result.match) {
-      setHint(null);
-      setMatchProgress((p) => Math.min(p + SUSTAIN_PER_SEC * dt, PROGRESS_LOCK));
-    } else {
-      const raw = result.hints?.[0]?.message;
-      setHint(raw ? translateHint(raw, locale) : null);
-      setMatchProgress((p) => Math.max(p - DECAY_PER_SEC * dt, 0));
-    }
-  }, [detection, targetLetter, advance, celebrate, complete, locale, t]);
+    const result = checkLetter(targetLetter, detection.landmarks, detection.aspect);
+    setChecks(result);
+    const failing = result.find((c) => !c.ok);
+    setHint(failing ? tHints(failing.hint) : null);
+    setMatchProgress((p) =>
+      failing ? Math.max(p - DECAY_PER_SEC * dt, 0) : Math.min(p + SUSTAIN_PER_SEC * dt, PROGRESS_LOCK),
+    );
+  }, [detection, targetLetter, celebrate, complete, tHints]);
 
   useEffect(() => {
     if (detection || status !== "running" || celebrate || complete) return;
-    setConfidence(0);
-    setSubChecks(null);
+    setChecks(null);
     setMatchProgress(0);
     setHint(t("hint_place_hand"));
     const timer = setInterval(() => {
       setHint(t("hint_place_hand"));
-      setConfidence(0);
-      setSubChecks(null);
+      setChecks(null);
     }, 400);
     return () => clearInterval(timer);
   }, [detection, status, celebrate, complete, t]);
@@ -190,7 +177,7 @@ export function PlayStage({
 
   return (
     <m.main {...STAGE_MOTION} className="flex h-svh flex-col overflow-hidden bg-ink">
-      <SubCheckPanel target={targetLetter} subChecks={subChecks} confidence={confidence} />
+      <SubCheckPanel target={targetLetter} checks={checks} confidence={confidence} />
 
       <header className="ruled-b sticky top-0 z-30 bg-ink/85 backdrop-blur-sm">
         {/* justify-between (not a 3-col grid): the centred WORD/level group can
@@ -265,7 +252,7 @@ export function PlayStage({
             videoRef={videoRef}
             mirrored={mirrored}
             objectPosition={hand === "right" ? "left" : "right"}
-            subChecks={subChecks}
+            checks={checks}
           />
 
           {running ? (

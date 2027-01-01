@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m, AnimatePresence } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
-import { translateHint } from "@/lib/i18n/hints";
 import type { Locale } from "@/lib/i18n/config";
 import { LandmarkOverlay } from "@/components/camera/landmark-overlay";
 import { CameraGate } from "@/components/camera/camera-gate";
@@ -17,16 +16,16 @@ import { SpellhandMark } from "@/components/marks/spellhand-mark";
 import { LocaleToggle } from "@/components/locale-toggle";
 import { useHandLandmarker } from "@/lib/mediapipe/use-hand-landmarker";
 import { useHandPreference } from "@/lib/hooks/use-hand-preference";
-import { classifyAgainstTarget } from "@/lib/recognition/classify";
+import { accuracy, checkLetter, type Check } from "@/lib/recognition/rules";
 import { LETTERS, type LetterCode, type LetterMeta } from "@/lib/letters";
 import { NEEDS_PERSPECTIVE_NOTE } from "@/lib/letter-display";
-import type { SubCheck } from "@/lib/recognition/types";
 import { SubCheckPanel } from "@/components/debug/sub-check-panel";
 import { cn, pad2 } from "@/lib/utils";
 
 export function PracticeSession({ meta }: { meta: LetterMeta }) {
   const t = useTranslations("practice");
   const tCamera = useTranslations("camera");
+  const tHints = useTranslations("hints");
   const locale = useLocale() as Locale;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [facing] = useState<"user" | "environment">("user");
@@ -34,9 +33,9 @@ export function PracticeSession({ meta }: { meta: LetterMeta }) {
   const hand = storedHand ?? "right";
   const { status, error, detection, start, stop } = useHandLandmarker(videoRef, { facing });
 
-  const [confidence, setConfidence] = useState(0);
   const [hint, setHint] = useState<string | null>(null);
-  const [subChecks, setSubChecks] = useState<SubCheck[] | null>(null);
+  const [checks, setChecks] = useState<Check[] | null>(null);
+  const confidence = accuracy(checks);
 
   // Auto-start camera on mount.
   useEffect(() => {
@@ -47,34 +46,26 @@ export function PracticeSession({ meta }: { meta: LetterMeta }) {
 
   useEffect(() => {
     if (!detection) return;
-    const { result } = classifyAgainstTarget(detection, meta.code);
-    setConfidence(result.confidence);
-    setSubChecks(result.subChecks ?? null);
-    if (result.match) {
-      setHint(null);
-    } else {
-      const raw = result.hints?.[0]?.message;
-      setHint(raw ? translateHint(raw, locale) : null);
-    }
-  }, [detection, meta.code, locale]);
+    const result = checkLetter(meta.code, detection.landmarks, detection.aspect);
+    setChecks(result);
+    const failing = result.find((c) => !c.ok);
+    setHint(failing ? tHints(failing.hint) : null);
+  }, [detection, meta.code, tHints]);
 
   // Reset when target letter changes (user clicked an arrow).
   useEffect(() => {
-    setConfidence(0);
-    setSubChecks(null);
+    setChecks(null);
     setHint(null);
   }, [meta.code]);
 
   // Reset when hand leaves frame.
   useEffect(() => {
     if (detection || status !== "running") return;
-    setConfidence(0);
-    setSubChecks(null);
+    setChecks(null);
     setHint(t("hint_place_hand"));
     const timer = setInterval(() => {
       setHint(t("hint_place_hand"));
-      setConfidence(0);
-      setSubChecks(null);
+      setChecks(null);
     }, 400);
     return () => clearInterval(timer);
   }, [detection, status, t]);
@@ -102,7 +93,7 @@ export function PracticeSession({ meta }: { meta: LetterMeta }) {
 
   return (
     <main className="flex h-svh flex-col overflow-hidden bg-ink">
-      <SubCheckPanel target={meta.code} subChecks={subChecks} confidence={confidence} />
+      <SubCheckPanel target={meta.code} checks={checks} confidence={confidence} />
 
       {/* Compact header — wordmark + NATO + hand toggle + end */}
       <header className="ruled-b sticky top-0 z-30 bg-ink/85 backdrop-blur-sm">
@@ -185,7 +176,7 @@ export function PracticeSession({ meta }: { meta: LetterMeta }) {
             videoRef={videoRef}
             mirrored={mirrored}
             objectPosition={hand === "right" ? "left" : "right"}
-            subChecks={subChecks}
+            checks={checks}
           />
 
           {running ? (

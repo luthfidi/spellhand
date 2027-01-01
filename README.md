@@ -15,7 +15,7 @@
 - **24 static ASL letters** with public-domain SVG references (J and Z need motion, deferred to a future phase)
 - **4 progressive levels** + a final memory-mode Challenge
 - **Real-time hand tracking** via MediaPipe `HandLandmarker` (21 keypoints, runs entirely in the browser)
-- **Rule-based classifier**: one TypeScript function per letter; no model training, no dataset
+- **Rule-based classifier**: one TypeScript function per letter; no trained model; checked against real hands with `npm test`
 - **Per-finger sub-check overlay**: when you're off, you see *which finger* is wrong
 - **Right- / left-handed** toggle that mirrors detection logic, not just the video
 - **Shareable certificate** with its own page, link preview and downloadable image. It lives entirely in its link, so there is no sign-up and nothing is stored
@@ -55,7 +55,9 @@ npm run dev                       # http://localhost:3000
 
 MediaPipe `HandLandmarker` returns 21 landmark points per frame. For each of the 24 static ASL letters, [`lib/recognition/asl/implemented.ts`](lib/recognition/asl/implemented.ts) defines a function that decomposes the handshape into independent per-finger sub-checks (curled, extended, angle, tip distance). Each sub-check is a boolean; confidence is `passed / total`. A letter "locks in" when every check passes for a few consecutive frames.
 
-This is rule-based on purpose: no training set, no model bundle. Every letter is debuggable in plain TypeScript, and rule tuning happens with a live `?debug=1` overlay that exposes every sub-check value in real time. The original site validated the same approach with an ASL professor.
+This is rule-based on purpose: no model bundle beyond MediaPipe's hand tracker, and every letter can be read and debugged in plain TypeScript. Add `?debug=1` to see each check pass or fail live.
+
+The thresholds were set by measuring real hands from three public datasets ([sid220/asl-now-fingerspelling](https://huggingface.co/datasets/sid220/asl-now-fingerspelling), [EitanG98/asl_letters](https://huggingface.co/datasets/EitanG98/asl_letters), [ronibandini/AmericanSignLanguage](https://huggingface.co/datasets/ronibandini/AmericanSignLanguage)). On the half that was kept aside, the rules accept 89% of correct webcam signs and 91% of correct photos. P, Q and M are the weakest letters. `npm test` replays 192 of those hands.
 
 `J` and `Z` are dynamic (the pinky traces a J, the index traces a Z), so they need a short landmark sequence rather than a still frame and are deferred.
 
@@ -79,7 +81,7 @@ components/
   debug/                      # ?debug=1 sub-check panel
 lib/
   mediapipe/                  # camera + HandLandmarker lifecycle
-  recognition/asl/            # one rule per letter
+  recognition/rules.ts        # one rule per letter
   certificate.ts              # reads and writes a certificate link
   i18n/                       # next-intl messages + hint translator
   hooks/                      # use-hand-preference, use-warm-mediapipe

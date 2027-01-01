@@ -16,9 +16,6 @@ export const PROGRESS_LOCK = 1.0;
 /** Hold duration for the "WORD COMPLETE" celebration overlay (ms). */
 export const CELEBRATE_HOLD_MS = 1100;
 
-/** Auto-advance delay shown when classifier reports `notImplemented` (ms). */
-export const NOT_IMPLEMENTED_AUTO_ADVANCE_MS = 1600;
-
 /** How long the user must struggle before we offer a "skip letter" button. */
 export const SKIP_OFFER_MS_PLAY = 15_000;
 

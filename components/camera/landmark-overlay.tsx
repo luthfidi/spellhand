@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Landmark, SubCheck } from "@/lib/recognition/types";
+import { JOINTS, type Landmark } from "@/lib/recognition/pose";
+import type { Check } from "@/lib/recognition/rules";
 
 /* Hand connection pairs (MediaPipe convention) */
 const CONNECTIONS: Array<[number, number]> = [
@@ -26,23 +27,19 @@ interface LandmarkOverlayProps {
   videoRef: React.RefObject<HTMLVideoElement | null>;
   mirrored?: boolean;
   objectPosition?: CanvasObjectPosition;
-  /** Per-aspect breakdown from the rule. Failing checks dim their segments. */
-  subChecks?: SubCheck[] | null;
+  /** Fingers named by a failing check are drawn grey. */
+  checks?: Check[] | null;
 }
 
 const ACID = "oklch(0.89 0.215 128)";
 const DIM = "oklch(0.42 0.012 65)";
-
-function connKey(a: number, b: number): string {
-  return a < b ? `${a}-${b}` : `${b}-${a}`;
-}
 
 export function LandmarkOverlay({
   landmarks,
   videoRef,
   mirrored = false,
   objectPosition = "center",
-  subChecks,
+  checks,
 }: LandmarkOverlayProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -62,33 +59,8 @@ export function LandmarkOverlay({
 
     if (!landmarks || landmarks.length === 0) return;
 
-    // ── Compute satisfied / failing landmark + connection sets ──
-    const failingLandmarks = new Set<number>();
-    const failingConnections = new Set<string>();
-
-    if (subChecks) {
-      // A connection is "failing" iff some unsatisfied check claims it AND
-      // no satisfied check claims it. Same for landmarks.
-      const claimsLM = new Map<number, { sat: number; fail: number }>();
-      const claimsConn = new Map<string, { sat: number; fail: number }>();
-      for (const c of subChecks) {
-        for (const i of c.landmarks) {
-          const e = claimsLM.get(i) ?? { sat: 0, fail: 0 };
-          if (c.satisfied) e.sat += 1;
-          else e.fail += 1;
-          claimsLM.set(i, e);
-        }
-        for (const [a, b] of c.connections) {
-          const k = connKey(a, b);
-          const e = claimsConn.get(k) ?? { sat: 0, fail: 0 };
-          if (c.satisfied) e.sat += 1;
-          else e.fail += 1;
-          claimsConn.set(k, e);
-        }
-      }
-      for (const [i, e] of claimsLM) if (e.fail > 0 && e.sat === 0) failingLandmarks.add(i);
-      for (const [k, e] of claimsConn) if (e.fail > 0 && e.sat === 0) failingConnections.add(k);
-    }
+    const wrong = new Set((checks ?? []).filter((c) => !c.ok).flatMap((c) => c.parts));
+    const wrongPoints = new Set([...wrong].flatMap((part) => JOINTS[part]));
 
     // ── Mapping (handles object-cover crop) ──
     const vw = video?.videoWidth ?? 0;
@@ -122,7 +94,7 @@ export function LandmarkOverlay({
     ctx.lineWidth = 1.4;
     ctx.lineCap = "round";
     for (const [a, b] of CONNECTIONS) {
-      const failing = failingConnections.has(connKey(a, b));
+      const failing = wrongPoints.has(a) && wrongPoints.has(b) && b === a + 1;
       ctx.strokeStyle = failing ? DIM : ACID;
       const p1 = toPx(landmarks[a]);
       const p2 = toPx(landmarks[b]);
@@ -134,7 +106,7 @@ export function LandmarkOverlay({
 
     // ── Draw landmarks ──
     for (let i = 0; i < landmarks.length; i++) {
-      const failing = failingLandmarks.has(i);
+      const failing = wrongPoints.has(i);
       ctx.fillStyle = failing ? DIM : ACID;
       const p = toPx(landmarks[i]);
       const r = i === 0 ? 4.5 : i % 4 === 0 ? 3.5 : 2.5;
@@ -142,7 +114,7 @@ export function LandmarkOverlay({
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
       ctx.fill();
     }
-  }, [landmarks, mirrored, objectPosition, videoRef, subChecks]);
+  }, [landmarks, mirrored, objectPosition, videoRef, checks]);
 
   return (
     <canvas

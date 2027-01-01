@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { SubCheck } from "@/lib/recognition/types";
+import type { Check } from "@/lib/recognition/rules";
 
 /**
  * Floating debug panel. Visible only when the URL has `?debug=1`.
@@ -10,11 +10,11 @@ import type { SubCheck } from "@/lib/recognition/types";
  */
 export function SubCheckPanel({
   target,
-  subChecks,
+  checks,
   confidence,
 }: {
   target: string;
-  subChecks: SubCheck[] | null;
+  checks: Check[] | null;
   confidence: number;
 }) {
   const [debug, setDebug] = useState(false);
@@ -29,7 +29,7 @@ export function SubCheckPanel({
   }, []);
 
   if (!debug) return null;
-  if (!subChecks || subChecks.length === 0) return null;
+  if (!checks || checks.length === 0) return null;
 
   return (
     <div className="hairline pointer-events-none fixed bottom-3 right-3 z-50 w-64 bg-ink-2/95 px-3 py-2 backdrop-blur-sm">
@@ -38,12 +38,12 @@ export function SubCheckPanel({
         <span className="caption text-bone-2">{Math.round(confidence * 100)}%</span>
       </div>
       <ul className="mt-1.5 space-y-0.5">
-        {subChecks.map((c, i) => (
+        {checks.map((c, i) => (
           <li
             key={i}
-            className={`font-mono text-[10px] leading-tight ${c.satisfied ? "text-acid" : "text-bone-3"}`}
+            className={`font-mono text-[10px] leading-tight ${c.ok ? "text-acid" : "text-bone-3"}`}
           >
-            {c.satisfied ? "✓" : "✗"} {c.label}
+            {c.ok ? "✓" : "✗"} {c.hint}
           </li>
         ))}
       </ul>

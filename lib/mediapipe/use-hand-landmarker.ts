@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { HandLandmarker } from "@mediapipe/tasks-vision";
 import { loadHandLandmarker } from "./landmarker";
-import type { Handedness, Landmark } from "@/lib/recognition/types";
+import type { Landmark } from "@/lib/recognition/pose";
 
 export type DetectorStatus =
   | "idle"
@@ -15,14 +15,10 @@ export type DetectorStatus =
   | "error";
 
 export interface Detection {
-  landmarks: Landmark[]; // 21 points, raw — used by the overlay (image-normalised)
-  /**
-   * Same 21 points with `x` and `z` scaled by image aspect ratio (w/h) so that
-   * x and y end up in the same coordinate basis. Distance ratios computed on
-   * these are aspect-invariant — use these for classifier rules.
-   */
-  scaledLandmarks: Landmark[];
-  handedness: Handedness;
+  /** 21 points, as fractions of the frame. */
+  landmarks: Landmark[];
+  /** Frame width over height. */
+  aspect: number;
   timestamp: number;
 }
 
@@ -169,23 +165,8 @@ export function useHandLandmarker(
         try {
           const result = landmarker.detectForVideo(video, now);
           const lm = result?.landmarks?.[0];
-          const hd = result?.handedness?.[0]?.[0];
-          if (lm && hd) {
-            // Aspect-corrected copy: scale x and z (z is in same basis as x
-            // per MediaPipe spec) by w/h so x and y share the same coordinate
-            // basis. Distance ratios on these landmarks are aspect-invariant.
-            const aspect = (video.videoWidth || 1) / (video.videoHeight || 1);
-            const scaled = (lm as Landmark[]).map((p) => ({
-              x: p.x * aspect,
-              y: p.y,
-              z: p.z * aspect,
-            }));
-            setDetection({
-              landmarks: lm as Landmark[],
-              scaledLandmarks: scaled,
-              handedness: (hd.categoryName as Handedness) ?? "Right",
-              timestamp: now,
-            });
+          if (lm) {
+            setDetection({ landmarks: lm, aspect: video.videoWidth / video.videoHeight, timestamp: now });
           } else {
             setDetection(null);
           }
