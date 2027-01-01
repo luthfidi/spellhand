@@ -283,7 +283,3 @@ export const RULES: Record<LetterCode, (p: Pose) => Check[]> = {
 
 export const checkLetter = (letter: LetterCode, points: Landmark[], aspect: number): Check[] =>
   RULES[letter](readPose(points, aspect));
-
-/** Share of checks that pass, 0 to 1. */
-export const accuracy = (checks: readonly Check[] | null): number =>
-  checks ? checks.filter((c) => c.ok).length / checks.length : 0;

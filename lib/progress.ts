@@ -9,7 +9,7 @@ export const withLetter = (stored: string | null, code: LetterCode): string =>
   parseLetters(`${stored ?? ""}${code}`).join("");
 
 export type Round = 1 | 2 | 3 | 4 | "challenge";
-export type Best = Partial<Record<Round, number>>;
+type Best = Partial<Record<Round, number>>;
 
 /** Best result per level, in whole percent. Anything unreadable counts as none. */
 export function parseBest(stored: string | null): Best {

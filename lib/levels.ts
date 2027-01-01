@@ -2,7 +2,7 @@ import { LETTERS, type LetterCode } from "./letters.ts";
 
 export type LevelNumber = 1 | 2 | 3 | 4;
 
-export interface LevelDef {
+interface LevelDef {
   number: LevelNumber;
   /** Cumulative letter pool: every letter playable at this level (inclusive of prior levels). */
   pool: LetterCode[];

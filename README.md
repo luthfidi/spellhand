@@ -16,7 +16,7 @@
 - **4 progressive levels** + a final memory-mode Challenge
 - **Real-time hand tracking** via MediaPipe `HandLandmarker` (21 keypoints, runs entirely in the browser)
 - **Rule-based classifier**: one TypeScript function per letter; no trained model; checked against real hands with `npm test`
-- **Per-finger feedback**: the wrong finger turns grey, and one line says what to change ("Bend your index finger")
+- **Per-finger feedback**: the wrong finger turns gray, and one line says what to change ("Bend your index finger")
 - **Practice any letter** on its own; the camera keeps running while you move between letters
 - **Progress on your device**: matched letters and best results are kept in `localStorage`, nowhere else
 - **Right- and left-handed**: the drawings and the framing turn to match
