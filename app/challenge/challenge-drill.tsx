@@ -28,7 +28,7 @@ export function ChallengeDrill() {
       <WordDrill
         fromMemory
         words={CHALLENGE.words}
-        back={{ href: "/levels", label: tCommon("levels") }}
+        backHref="/levels"
         onFinish={(spelling) => {
           finish("challenge", accuracy(spelling, CHALLENGE.words));
           setResult(spelling);

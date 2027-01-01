@@ -24,7 +24,7 @@ export function LevelDrill({ level }: { level: LevelNumber }) {
     return (
       <WordDrill
         words={words}
-        back={{ href: `/levels/${level}`, label: t("next_level", { n: level }) }}
+        backHref={`/levels/${level}`}
         onFinish={(spelling) => {
           finish(level, accuracy(spelling, words));
           setResult(spelling);

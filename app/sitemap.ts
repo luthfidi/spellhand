@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import { LETTERS } from "@/lib/letters";
+import { SITE } from "@/lib/brand";
+import { LETTERS, practiceHref } from "@/lib/letters";
 import { LEVEL_NUMBERS } from "@/lib/levels";
-
-const SITE = "https://spellhand.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -21,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const practicePages: MetadataRoute.Sitemap = LETTERS.map((l) => ({
-    url: `${SITE}/practice/${l.code.toLowerCase()}`,
+    url: `${SITE}${practiceHref(l.code)}`,
     lastModified: now,
     changeFrequency: "yearly",
     priority: 0.4,

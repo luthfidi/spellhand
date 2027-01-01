@@ -1,17 +1,15 @@
 {
   "metadata": {
-    "title_default": "Spellhand · Katalog abjad isyarat ASL",
+    "title_default": "Spellhand: belajar abjad ASL pakai kamera",
     "title_template": "%s · Spellhand",
-    "description": "Belajar abjad isyarat ASL pakai kamera ponselmu. Panduan huruf-per-huruf, dirancang mobile-first.",
-    "og_title": "Spellhand",
-    "og_description": "Katalog abjad isyarat ASL. Belajar pakai kamera.",
-    "levels_title": "Level",
-    "levels_description": "Pilih level dan mulai latihan abjad isyarat ASL pakai kamera. Empat level bertahap plus Tantangan memori di akhir.",
-    "challenge_title": "Challenge",
-    "challenge_description": "Ujian akhir. Eja setiap kata dari ingatan — tanpa gambar referensi — untuk dapat sertifikat Spellhand yang siap dibagikan.",
+    "description": "Belajar mengeja dalam bahasa isyarat Amerika (ASL). Kameramu memeriksa tiap jari dan memberi tahu mana yang perlu dibetulkan. Gratis, tanpa akun, dan videonya tidak pernah keluar dari perangkatmu.",
+    "levels_title": "Pilih level",
+    "levels_description": "Empat level huruf dan kata ASL untuk dieja lewat kamera, lalu Tantangan dari ingatan yang berhadiah sertifikat.",
+    "challenge_title": "Tantangan",
+    "challenge_description": "Eja sepuluh kata ASL dari ingatan dan dapatkan sertifikat atas namamu.",
     "play_title": "Level {level}",
-    "play_description": "Latihan huruf Level {level} dari abjad ASL dengan pelacakan tangan langsung di browser dan umpan balik per jari.",
-    "practice_title": "Latihan {letter}",
+    "play_description": "Eja kata-kata level {level} dalam ASL sambil kameramu memeriksa tiap jari.",
+    "practice_title": "Huruf {letter} dalam ASL",
     "practice_description": "Cara membuat huruf {letter} dalam abjad ASL: {shape} Kameramu memeriksanya jari demi jari."
   },
   "hero": {
@@ -168,14 +166,14 @@
   },
   "common": {
     "levels": "Level",
-    "home": "Beranda",
     "skip": "Lewati",
     "hand_label": "Tangan yang dipakai",
     "hand_left": "Kiri",
     "hand_right": "Kanan",
     "reference_alt": "Tangan membentuk huruf {letter}. {shape}",
     "theme": "Ganti terang atau gelap",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "back": "Kembali"
   },
   "shapes": {
     "A": "Kepalan, ibu jari tegak menempel di sisi telunjuk.",

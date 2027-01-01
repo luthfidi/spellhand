@@ -1,4 +1,4 @@
-import { JOINTS, type Landmark, type Part } from "@/lib/recognition/pose";
+import { JOINTS, PALM, type Landmark, type Part } from "@/lib/recognition/pose";
 import type { Check } from "@/lib/recognition/rules";
 
 const RIGHT = "oklch(0.89 0.215 128)";
@@ -6,8 +6,6 @@ const WRONG = "oklch(0.68 0.01 70)";
 const OUTLINE = "rgb(0 0 0 / 0.55)";
 
 const PARTS = Object.keys(JOINTS) as Part[];
-/** The outline of the palm: wrist, thumb base, four knuckles, back to the wrist. */
-const PALM = [0, 1, 5, 9, 13, 17, 0];
 
 type Place = (index: number) => readonly [number, number];
 

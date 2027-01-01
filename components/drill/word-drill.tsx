@@ -20,12 +20,12 @@ const CHEER_MS = 1100;
 /** Spells a list of words letter by letter. Used by the levels and the Challenge. */
 export function WordDrill({
   words,
-  back,
+  backHref,
   fromMemory = false,
   onFinish,
 }: {
   words: readonly string[];
-  back: { href: string; label: string };
+  backHref: string;
   /** Show only the letter, not how to sign it. */
   fromMemory?: boolean;
   onFinish: (result: Spelling) => void;
@@ -62,7 +62,7 @@ export function WordDrill({
 
   return (
     <DrillLayout
-      back={back}
+      backHref={backHref}
       hand={hand}
       title={
         <h1>

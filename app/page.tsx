@@ -11,41 +11,17 @@ import { button } from "@/lib/button";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE}/#website`,
-      name: "Spellhand",
-      url: SITE,
-      description:
-        "Mobile-first ASL fingerspelling trainer with in-browser MediaPipe hand tracking.",
-      inLanguage: ["en", "id"],
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${SITE}/#app`,
-      name: "Spellhand",
-      applicationCategory: "EducationalApplication",
-      operatingSystem: "Web",
-      browserRequirements:
-        "Requires JavaScript, a camera, and a modern browser (Chrome, Safari, Firefox, Edge).",
-      description:
-        "Mobile-first remake of fingerspelling.xyz. Learn the 24 static ASL letters with on-device MediaPipe hand tracking and per-finger feedback. Finish the Challenge for a shareable certificate, no account needed.",
-      url: SITE,
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      featureList: [
-        "24 static ASL letters",
-        "In-browser hand tracking via MediaPipe HandLandmarker",
-        "Rule-based per-finger classifier",
-        "Right- and left-handed support",
-        "Shareable completion certificate",
-      ],
-    },
-  ],
+  "@type": "WebApplication",
+  name: "Spellhand",
+  url: SITE,
+  description:
+    "Learn to fingerspell the American Sign Language alphabet. The camera checks each finger in the browser and no video leaves the device.",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript and a camera",
+  inLanguage: ["en", "id"],
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
 };
 
 export default function HomePage() {

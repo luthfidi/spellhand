@@ -1,17 +1,15 @@
 {
   "metadata": {
-    "title_default": "Spellhand · A specimen catalogue of the ASL fingerspelling alphabet",
+    "title_default": "Spellhand: learn the ASL alphabet with your camera",
     "title_template": "%s · Spellhand",
-    "description": "Learn the American Sign Language fingerspelling alphabet with your camera. A specimen-by-specimen field guide, built mobile-first.",
-    "og_title": "Spellhand",
-    "og_description": "A specimen catalogue of the ASL fingerspelling alphabet. Learn with your camera.",
-    "levels_title": "Levels",
-    "levels_description": "Pick a level and start practicing the ASL fingerspelling alphabet with your camera. Four progressive levels plus a final memory Challenge.",
+    "description": "Learn to fingerspell in American Sign Language. Your camera checks each finger and tells you which one to fix. Free, no account, and the video never leaves your device.",
+    "levels_title": "Pick a level",
+    "levels_description": "Four levels of ASL letters and words to spell with your camera, then a Challenge from memory that earns a certificate.",
     "challenge_title": "Challenge",
-    "challenge_description": "The final exam. Spell every word from memory — no reference image — to earn your shareable Spellhand certificate.",
+    "challenge_description": "Spell ten words in ASL from memory and earn a certificate with your name on it.",
     "play_title": "Level {level}",
-    "play_description": "Practice the Level {level} letters of the ASL alphabet with live in-browser hand tracking and per-finger feedback.",
-    "practice_title": "Practice {letter}",
+    "play_description": "Spell the words of level {level} in ASL while your camera checks each finger.",
+    "practice_title": "The letter {letter} in ASL",
     "practice_description": "How to sign the letter {letter} in the ASL alphabet: {shape} Your camera checks it finger by finger."
   },
   "hero": {
@@ -168,14 +166,14 @@
   },
   "common": {
     "levels": "Levels",
-    "home": "Home",
     "skip": "Skip",
     "hand_label": "Signing hand",
     "hand_left": "Left",
     "hand_right": "Right",
     "reference_alt": "Hand signing {letter}. {shape}",
     "theme": "Switch between light and dark",
-    "language": "Language"
+    "language": "Language",
+    "back": "Back"
   },
   "shapes": {
     "A": "A fist, thumb upright against the side of your index finger.",

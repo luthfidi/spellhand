@@ -4,6 +4,9 @@ What changed and why, newest first.
 
 ## 2027-01-02
 
+- **The screen stays on during a drill.** Nobody touches the phone while signing, so it used to dim and lock.
+- **Back goes back** to the page you came from, and moving through practice letters no longer fills the browser history.
+- **A real app icon** in the sizes Android and iOS ask for (the old one depended on whichever serif the phone had), and a link preview that shows the tracked hand. Every page now has its own title and description in previews.
 - **New interface, same look.** Play, Challenge and Practice were three copies of a 400-line camera screen; they now share one. On a phone the camera gets the larger half, the hint sits in its own bar instead of floating over the picture, and the word being spelled moved into the header.
 - **Hints hold still.** They used to change on every frame. Now one stays until it is fixed, and a line fills up while a correct shape is held, so a lucky frame no longer counts and a dropped one no longer resets you.
 - **Practice keeps the camera on** between letters (it used to restart each time), and all 24 letters are one tap away in a strip at the bottom.

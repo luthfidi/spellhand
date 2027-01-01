@@ -3,6 +3,7 @@ import { Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { SITE } from "@/lib/brand";
 import { THEME_COOKIE, isTheme } from "@/lib/theme";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import "./globals.css";
@@ -26,28 +27,12 @@ const mono = IBM_Plex_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata");
   return {
-    metadataBase: new URL("https://spellhand.vercel.app"),
-    title: {
-      default: t("title_default"),
-      template: t("title_template"),
-    },
+    metadataBase: new URL(SITE),
+    title: { default: t("title_default"), template: t("title_template") },
     description: t("description"),
-    keywords: [
-      "ASL",
-      "American Sign Language",
-      "fingerspelling",
-      "alphabet",
-      "learn ASL",
-      "sign language trainer",
-    ],
-    openGraph: {
-      title: t("og_title"),
-      description: t("og_description"),
-      type: "website",
-    },
-    icons: {
-      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    },
+    // Title and description are left out so each page's own ones are used.
+    openGraph: { type: "website", siteName: "Spellhand" },
+    twitter: { card: "summary_large_image" },
   };
 }
 

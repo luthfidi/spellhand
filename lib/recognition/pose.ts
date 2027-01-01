@@ -16,6 +16,9 @@ export const JOINTS: Record<Part, readonly [number, number, number, number]> = {
   pinky: [17, 18, 19, 20],
 };
 
+/** The outline of the palm: wrist, thumb base, four knuckles, back to the wrist. */
+export const PALM = [0, 1, 5, 9, 13, 17, 0] as const;
+
 const WRIST = 0;
 const KNUCKLE = 0;
 const MIDDLE_JOINT = 1;

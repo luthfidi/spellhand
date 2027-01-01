@@ -52,6 +52,17 @@ export function useHandCamera(
     };
     document.addEventListener("pointerdown", resume, { passive: true });
 
+    // Nobody touches the phone during a drill, so it would dim and lock. The
+    // browser drops the lock when the tab is hidden; take it again on return.
+    let wakeLock: WakeLockSentinel | undefined;
+    const stayAwake = async () => {
+      if (document.hidden) return;
+      resume();
+      wakeLock = await navigator.wakeLock?.request("screen").catch(() => undefined);
+      if (stopped) wakeLock?.release();
+    };
+    document.addEventListener("visibilitychange", stayAwake);
+
     const run = async () => {
       // Download the model while the permission prompt is open.
       const model = loadHandLandmarker();
@@ -70,7 +81,7 @@ export function useHandCamera(
 
       const landmarker = await model;
       if (stopped) return;
-      setState("running");
+      stayAwake();
 
       let last = 0;
       let seen = -1;
@@ -83,6 +94,9 @@ export function useHandCamera(
         try {
           const points = landmarker.detectForVideo(video, performance.now()).landmarks[0];
           failures = 0;
+          // The first frame compiles shaders and can take a second, so this
+          // waits for it instead of promising a tracker that is not there yet.
+          setState("running");
           emit(points ?? null, now);
         } catch (error) {
           if (++failures < MAX_FAILED_FRAMES) return;
@@ -99,6 +113,8 @@ export function useHandCamera(
       stopped = true;
       cancelAnimationFrame(frame);
       document.removeEventListener("pointerdown", resume);
+      document.removeEventListener("visibilitychange", stayAwake);
+      wakeLock?.release();
       stream?.getTracks().forEach((track) => track.stop());
       video.srcObject = null;
     };

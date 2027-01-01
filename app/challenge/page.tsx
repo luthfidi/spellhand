@@ -4,13 +4,9 @@ import { ChallengeDrill } from "./challenge-drill";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata");
-  const title = t("challenge_title");
-  const description = t("challenge_description");
   return {
-    title,
-    description,
-    openGraph: { title, description, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    title: t("challenge_title"),
+    description: t("challenge_description"),
     alternates: { canonical: "/challenge" },
   };
 }

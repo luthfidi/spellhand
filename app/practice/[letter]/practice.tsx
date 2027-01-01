@@ -22,7 +22,6 @@ const CODES = LETTERS.map((l) => l.code);
  */
 export function Practice({ first }: { first: LetterCode }) {
   const t = useTranslations("practice");
-  const tCommon = useTranslations("common");
   const tMeta = useTranslations("metadata");
   const [hand] = useHand();
   const { letters: learned, learn } = useProgress();
@@ -36,7 +35,8 @@ export function Practice({ first }: { first: LetterCode }) {
 
   const go = (code: LetterCode) => {
     setMatched(null);
-    window.history.pushState(null, "", practiceHref(code));
+    // Replace, so Back leaves practice instead of stepping through letters.
+    window.history.replaceState(null, "", practiceHref(code));
   };
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
@@ -56,7 +56,7 @@ export function Practice({ first }: { first: LetterCode }) {
 
   return (
     <DrillLayout
-      back={{ href: "/#alphabet", label: tCommon("home") }}
+      backHref="/#alphabet"
       title={<h1 className="text-base">{t("title")}</h1>}
       aside={<HandToggle />}
       hand={hand}

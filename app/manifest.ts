@@ -1,21 +1,24 @@
 import type { MetadataRoute } from "next";
+import { getTranslations } from "next-intl/server";
+import { INK } from "@/lib/brand";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const t = await getTranslations("metadata");
   return {
     name: "Spellhand",
     short_name: "Spellhand",
-    description:
-      "Learn the American Sign Language fingerspelling alphabet with your camera.",
-    start_url: "/",
+    description: t("description"),
+    id: "/",
+    start_url: "/levels",
     scope: "/",
     display: "standalone",
-    orientation: "portrait",
-    background_color: "#1a1612",
-    theme_color: "#1a1612",
-    categories: ["education", "accessibility"],
+    background_color: INK,
+    theme_color: INK,
+    categories: ["education"],
     icons: [
-      { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
-      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
+      { src: "/icons/192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icons/512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
