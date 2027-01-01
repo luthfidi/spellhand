@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
+const { version: MEDIAPIPE_VERSION } = JSON.parse(
+  readFileSync("node_modules/@mediapipe/tasks-vision/package.json", "utf8"),
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: { MEDIAPIPE_VERSION },
   // Allow dev tooling (HMR, server actions, etc) when accessed from LAN IP
   // or a Cloudflare quick-tunnel domain. Dev-only; production ignores this.
   allowedDevOrigins: [

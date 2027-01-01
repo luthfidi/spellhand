@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { HandLandmarker } from "@mediapipe/tasks-vision";
+import { loadHandLandmarker } from "./landmarker";
 import type { Handedness, Landmark } from "@/lib/recognition/types";
 
 export type DetectorStatus =
@@ -31,11 +33,6 @@ export interface UseHandLandmarkerOptions {
   maxFps?: number;
 }
 
-// Versions pinned to avoid breakage. Bump alongside package upgrades.
-const WASM_CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm";
-const MODEL_URL =
-  "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
-
 export function useHandLandmarker(
   videoRef: React.RefObject<HTMLVideoElement | null>,
   options: UseHandLandmarkerOptions = {},
@@ -46,7 +43,7 @@ export function useHandLandmarker(
   const [error, setError] = useState<string | null>(null);
   const [detection, setDetection] = useState<Detection | null>(null);
 
-  const landmarkerRef = useRef<unknown>(null);
+  const landmarkerRef = useRef<HandLandmarker | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastDetectionTsRef = useRef(0);
@@ -93,18 +90,7 @@ export function useHandLandmarker(
       // permission prompt → then play(). Parallelising lets the user respond
       // to the OS prompt while the model downloads in the background.
       setStatus("loading-model");
-      const landmarkerPromise = (async () => {
-        const vision = await import("@mediapipe/tasks-vision");
-        const wasm = await vision.FilesetResolver.forVisionTasks(WASM_CDN);
-        return vision.HandLandmarker.createFromOptions(wasm, {
-          baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
-          runningMode: "VIDEO",
-          numHands: 1,
-          minHandDetectionConfidence: 0.5,
-          minHandPresenceConfidence: 0.5,
-          minTrackingConfidence: 0.5,
-        });
-      })();
+      const landmarkerPromise = loadHandLandmarker();
 
       setStatus("requesting-camera");
       const streamPromise = navigator.mediaDevices.getUserMedia({
@@ -181,10 +167,7 @@ export function useHandLandmarker(
         if (!video.videoWidth) return;
 
         try {
-          const result = (landmarker as { detectForVideo: (v: HTMLVideoElement, ts: number) => {
-            landmarks?: Landmark[][];
-            handedness?: Array<Array<{ categoryName: string }>>;
-          } }).detectForVideo(video, now);
+          const result = landmarker.detectForVideo(video, now);
           const lm = result?.landmarks?.[0];
           const hd = result?.handedness?.[0]?.[0];
           if (lm && hd) {

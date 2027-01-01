@@ -12,7 +12,7 @@
  * the network, so a deploy is never served stale.
  */
 
-const CACHE = "spellhand-mediapipe-v1";
+const CACHE = "spellhand-mediapipe-v2";
 
 // Cache-first only for these prefixes. Bump CACHE when the pinned MediaPipe
 // version changes so the activate handler purges the old assets.
