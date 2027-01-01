@@ -8,7 +8,7 @@
  * exact requests in Cache Storage so they survive across sessions.
  *
  * Deliberately limited: only the two MediaPipe origins below are intercepted.
- * Every other request (app HTML, JS, CSS, API, Supabase) passes straight to
+ * Every other request (app HTML, JS, CSS) passes straight to
  * the network, so a deploy is never served stale.
  */
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatCertificateDate } from "@/lib/certificate";
 import { cn } from "@/lib/utils";
 
 const CORNERS = [
@@ -11,9 +12,8 @@ const CORNERS = [
 ];
 
 /**
- * The single source of truth for the certificate's visual design — used by the
- * cert page, the landing-page preview, and the challenge "earned" preview, and
- * mirrored by the downloadable PNG in `app/cert/[token]/og/route.tsx`.
+ * The certificate on screen: landing preview, end of the Challenge, and its own
+ * page. `app/cert/og/route.tsx` draws the same design as a PNG.
  *
  * `data-theme="dark"` pins it to the branded palette regardless of the page
  * theme: a certificate is a fixed artifact, and this keeps the on-screen card
@@ -23,18 +23,19 @@ const CORNERS = [
  */
 export function CertificateCard({
   name,
-  dateLabel,
+  date,
   nameDim = false,
   className,
 }: {
   name: string;
-  /** Omit on placeholder previews (landing / challenge) — hides the date line. */
-  dateLabel?: string;
+  /** YYYY-MM-DD. Left out on previews, which have no date yet. */
+  date?: string;
   /** Dim the name (used for the landing placeholder, not a real recipient). */
   nameDim?: boolean;
   className?: string;
 }) {
   const t = useTranslations("cert");
+  const locale = useLocale();
   return (
     <div
       data-theme="dark"
@@ -48,7 +49,7 @@ export function CertificateCard({
         <span key={c} aria-hidden className={`absolute ${c} h-1.5 w-1.5 bg-acid`} />
       ))}
       <div className="relative flex h-full flex-col items-center justify-center px-2 text-center sm:px-0">
-        <p className="caption-acid text-[10px] sm:text-xs">{t("brand")}</p>
+        <p className="caption-acid text-[10px] sm:text-xs">Spellhand</p>
         {/* Explicit text-bone — without it, `color` would be inherited from
             <body> (page theme) and stay dark on the card's forced-dark surface. */}
         <p className="mt-2 font-[family-name:var(--font-display-loaded)] text-2xl italic leading-tight text-bone sm:mt-3 sm:text-5xl">
@@ -66,8 +67,8 @@ export function CertificateCard({
           {name}
         </p>
         <p className="caption mt-4 max-w-xs text-bone-3 sm:mt-6">{t("subtitle")}</p>
-        {dateLabel ? (
-          <p className="caption mt-3 text-bone-3 sm:mt-4">{dateLabel}</p>
+        {date ? (
+          <p className="caption mt-3 text-bone-3 sm:mt-4">{formatCertificateDate(date, locale)}</p>
         ) : null}
       </div>
     </div>

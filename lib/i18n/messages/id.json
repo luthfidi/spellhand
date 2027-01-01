@@ -38,12 +38,7 @@
     "section_cert_eyebrow": "§ 03 · Sertifikatnya",
     "section_cert_title": "Satu hadiah.",
     "section_cert_body": "Selesaikan Tantangan, eja semua kata dari ingatan, tanpa referensi. Satu sertifikat, ditandatangani dan bertanggal.",
-    "cert_brand": "SPELLHAND",
-    "cert_title_line_1": "Sertifikat",
-    "cert_title_line_2": "Abjad Isyarat",
-    "cert_awarded": "diberikan kepada",
     "cert_name_placeholder": "— namamu —",
-    "cert_subtitle": "atas penguasaan abjad isyarat Amerika (ASL)",
     "footer_tagline": "Panduan praktis abjad isyarat ASL.",
     "footer_illustrations": "Ilustrasi",
     "footer_mediapipe": "MediaPipe",
@@ -105,25 +100,13 @@
     "earned_header": "SERTIFIKAT DIRAIH",
     "earned_eyebrow": "TANTANGAN SELESAI · AKURASI {pct}%",
     "earned_title": "Kamu berhasil.",
-    "claim_caption": "Klaim sertifikatmu",
-    "name_placeholder": "Namamu (mis. Luthfi)",
-    "email_placeholder": "kamu@email.com",
-    "submit_idle": "KLAIM SERTIFIKATKU →",
-    "submit_sending": "MENGIRIM…",
-    "no_password_note": "Kami kirim tautan masuk lewat email. Tanpa kata sandi.",
-    "play_again_link": "← main lagi aja",
-    "sent_eyebrow": "CEK KOTAK MASUKMU",
-    "sent_title": "Tautan masuk terkirim.",
-    "sent_body_prefix": "Kami kirim tautan masuk ke",
-    "sent_body_suffix": "Klik tautan itu untuk klaim sertifikatmu.",
-    "sent_footnote": "Kamu bisa tutup tab ini.",
-    "resend": "Kirim ulang",
-    "resend_done": "Terkirim ulang ✓",
-    "edit_email": "Pakai email lain",
+    "play_again_link": "Ulangi saja",
     "hint_place_hand": "Letakkan tangan di dalam bingkai.",
     "hint_skipping": "Dilewati, huruf ini belum dibuka.",
     "skip_letter": "LEWATI HURUF",
-    "generic_send_error": "Gagal mengirim tautan."
+    "name_label": "Nama di sertifikat",
+    "claim": "Ambil sertifikat",
+    "claim_note": "Tanpa daftar akun. Namamu hanya ada di link sertifikatnya."
   },
   "practice": {
     "header_count": "§ {index} / 24 · {nato}",
@@ -138,36 +121,22 @@
     "letter_alt": "Bentuk tangan untuk huruf {letter}",
     "go_to_letter_label": "Ke huruf {letter}"
   },
-  "claim": {
-    "header": "KLAIM",
-    "issuing_eyebrow": "MENERBITKAN SERTIFIKATMU",
-    "issuing_title": "Hampir selesai.",
-    "missing_eyebrow": "TIDAK ADA KLAIM",
-    "missing_title": "Tidak ada yang bisa diklaim di sini.",
-    "missing_body": "Sepertinya kamu buka halaman ini tanpa menyelesaikan Tantangan.",
-    "back_home": "← Kembali ke beranda",
-    "error_eyebrow": "KLAIM GAGAL",
-    "error_title": "Ada yang salah."
-  },
   "cert": {
-    "header": "SERTIFIKAT",
-    "awarded_on": "DITERBITKAN · {date}",
-    "brand": "SPELLHAND",
     "title_line_1": "Sertifikat",
     "title_line_2": "Abjad Isyarat",
     "awarded_to": "diberikan kepada",
     "subtitle": "atas penguasaan abjad isyarat Amerika (ASL)",
-    "download_idle": "UNDUH",
-    "download_busy": "MEMBUAT…",
-    "copy_idle": "SALIN TAUTAN",
-    "copy_done": "TAUTAN DISALIN ✓",
-    "share_x": "BAGIKAN DI X",
-    "home": "← Beranda",
-    "share_text": "Aku dapat sertifikat Spellhand — abjad isyarat ASL, semua huruf dari ingatan.",
+    "home": "Ke beranda",
     "not_found_title": "Sertifikat tidak ditemukan",
     "page_title": "{name} · Sertifikat Spellhand",
     "page_description": "{name} berhasil menguasai abjad isyarat ASL di Spellhand.",
-    "og_image_alt": "{name} · Sertifikat Spellhand"
+    "download": "Unduh gambar",
+    "share": "Bagikan",
+    "copied": "Link tersalin",
+    "try_it": "Coba belajar abjadnya juga",
+    "old_link_title": "Link sertifikat ini sudah tidak aktif.",
+    "old_link_body": "Sertifikat lama disimpan di database yang sudah tidak jalan. Yang baru tersimpan di link-nya sendiri, jadi tidak akan hilang. Selesaikan Tantangan lagi untuk mendapatkannya.",
+    "old_link_cta": "Ikut Tantangan"
   },
   "camera": {
     "permission_denied_eyebrow": "AKSES DITOLAK",
@@ -190,12 +159,6 @@
     "right": "KANAN",
     "modal_label": "Pilih tangan dominanmu"
   },
-  "errors": {
-    "name_required": "Masukkan namamu dulu.",
-    "invalid_email": "Email-nya kurang valid.",
-    "display_name_required": "Nama tampilan wajib diisi.",
-    "not_authenticated": "Belum masuk."
-  },
   "error_boundary": {
     "eyebrow": "GANGGUAN · KESALAHAN TAK TERDUGA",
     "title_line_1": "Ada yang",
@@ -203,5 +166,11 @@
     "body": "Terjadi kesalahan yang tak terduga. Coba muat ulang halaman.",
     "reload": "MUAT ULANG",
     "try_again": "← coba lagi"
+  },
+  "not_found": {
+    "title": "Tidak ada apa-apa di sini.",
+    "body": "Link-nya mungkin lama atau salah ketik. Abjadnya masih di tempat semula.",
+    "levels": "Pilih level",
+    "home": "Ke beranda"
   }
 }

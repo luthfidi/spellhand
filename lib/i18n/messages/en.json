@@ -38,12 +38,7 @@
     "section_cert_eyebrow": "§ 03 · The certificate",
     "section_cert_title": "One reward.",
     "section_cert_body": "Complete the Challenge, spell every word from memory, no reference. One certificate, signed and dated.",
-    "cert_brand": "SPELLHAND",
-    "cert_title_line_1": "Certificate of",
-    "cert_title_line_2": "Fingerspelling",
-    "cert_awarded": "awarded to",
     "cert_name_placeholder": "— your name —",
-    "cert_subtitle": "for mastering the American Sign Language alphabet",
     "footer_tagline": "A field guide to the ASL alphabet.",
     "footer_illustrations": "Illustrations",
     "footer_mediapipe": "MediaPipe",
@@ -105,25 +100,13 @@
     "earned_header": "CERTIFICATE EARNED",
     "earned_eyebrow": "CHALLENGE COMPLETE · ACCURACY {pct}%",
     "earned_title": "You earned it.",
-    "claim_caption": "Claim your certificate",
-    "name_placeholder": "Your name (e.g. Luthfi)",
-    "email_placeholder": "your@email.com",
-    "submit_idle": "CLAIM MY CERTIFICATE →",
-    "submit_sending": "SENDING…",
-    "no_password_note": "We'll email you a sign-in link. No password needed.",
-    "play_again_link": "← play again instead",
-    "sent_eyebrow": "CHECK YOUR INBOX",
-    "sent_title": "Magic link sent.",
-    "sent_body_prefix": "We sent a sign-in link to",
-    "sent_body_suffix": "Click it to claim your certificate.",
-    "sent_footnote": "You can close this tab.",
-    "resend": "Resend link",
-    "resend_done": "Resent ✓",
-    "edit_email": "Use a different email",
+    "play_again_link": "Play again instead",
     "hint_place_hand": "Place your hand inside the frame.",
     "hint_skipping": "Skipping, this letter is on the bench.",
     "skip_letter": "SKIP LETTER",
-    "generic_send_error": "Failed to send link."
+    "name_label": "Name on the certificate",
+    "claim": "Get my certificate",
+    "claim_note": "No sign-up. Your name only goes into the certificate's own link."
   },
   "practice": {
     "header_count": "§ {index} / 24 · {nato}",
@@ -138,36 +121,22 @@
     "letter_alt": "Hand shape for the letter {letter}",
     "go_to_letter_label": "Go to letter {letter}"
   },
-  "claim": {
-    "header": "CLAIM",
-    "issuing_eyebrow": "ISSUING YOUR CERTIFICATE",
-    "issuing_title": "Almost there.",
-    "missing_eyebrow": "NO PENDING CLAIM",
-    "missing_title": "Nothing to claim here.",
-    "missing_body": "Looks like you opened this page without completing the Challenge.",
-    "back_home": "← Back home",
-    "error_eyebrow": "CLAIM FAILED",
-    "error_title": "Something broke."
-  },
   "cert": {
-    "header": "CERTIFICATE",
-    "awarded_on": "AWARDED · {date}",
-    "brand": "SPELLHAND",
     "title_line_1": "Certificate of",
     "title_line_2": "Fingerspelling",
     "awarded_to": "awarded to",
     "subtitle": "for mastering the American Sign Language alphabet",
-    "download_idle": "DOWNLOAD",
-    "download_busy": "GENERATING…",
-    "copy_idle": "COPY LINK",
-    "copy_done": "LINK COPIED ✓",
-    "share_x": "SHARE ON X",
-    "home": "← Home",
-    "share_text": "I earned my Spellhand certificate, ASL fingerspelling alphabet, every letter from memory.",
+    "home": "Back to home",
     "not_found_title": "Certificate not found",
     "page_title": "{name} · Spellhand Certificate",
     "page_description": "{name} mastered the American Sign Language alphabet on Spellhand.",
-    "og_image_alt": "{name} · Spellhand Certificate"
+    "download": "Download image",
+    "share": "Share",
+    "copied": "Link copied",
+    "try_it": "Learn the alphabet yourself",
+    "old_link_title": "This certificate link no longer works.",
+    "old_link_body": "Older certificates were kept in a database that no longer runs. New ones live entirely in their link, so they never expire. Finish the Challenge again to get one.",
+    "old_link_cta": "Take the Challenge"
   },
   "camera": {
     "permission_denied_eyebrow": "PERMISSION DENIED",
@@ -190,12 +159,6 @@
     "right": "RIGHT",
     "modal_label": "Pick your dominant hand"
   },
-  "errors": {
-    "name_required": "Please enter your name.",
-    "invalid_email": "Please enter a valid email.",
-    "display_name_required": "Display name is required.",
-    "not_authenticated": "Not authenticated."
-  },
   "error_boundary": {
     "eyebrow": "FAULT · UNEXPECTED ERROR",
     "title_line_1": "Something",
@@ -203,5 +166,11 @@
     "body": "The instrument hit an unexpected state. Try reloading the page.",
     "reload": "RELOAD",
     "try_again": "← try again"
+  },
+  "not_found": {
+    "title": "Nothing at this address.",
+    "body": "The link may be old or mistyped. The alphabet is still where you left it.",
+    "levels": "Choose a level",
+    "home": "Back to home"
   }
 }

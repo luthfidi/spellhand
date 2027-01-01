@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { m, AnimatePresence } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { translateHint } from "@/lib/i18n/hints";
@@ -11,6 +12,9 @@ import { SubCheckPanel } from "@/components/debug/sub-check-panel";
 import { ConfidenceDisplay } from "@/components/feedback/confidence-display";
 import { LockedRing } from "@/components/feedback/locked-ring";
 import { LocaleToggle } from "@/components/locale-toggle";
+import { ArrowRight } from "@/components/icons";
+import { button } from "@/lib/button";
+import { NAME_MAX, certificateQuery, cleanName } from "@/lib/certificate";
 import { CertificateCard } from "@/components/certificate/certificate-card";
 import { LetterGlyph } from "@/components/specimen/letter-glyph";
 import { SpellhandMark } from "@/components/marks/spellhand-mark";
@@ -412,51 +416,15 @@ function CertificateEarned({
   const t = useTranslations("challenge");
   const tHero = useTranslations("hero");
   const accuracy = score.attempted ? Math.round((score.correct / score.attempted) * 100) : 0;
+  const router = useRouter();
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [resentFlash, setResentFlash] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const clean = cleanName(name);
 
-  const display = name.trim() || tHero("cert_name_placeholder");
-  const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const canSubmit = name.trim().length > 0 && emailLooksValid && !sending && !sent;
-
-  const send = async () => {
-    setSending(true);
-    setError(null);
-    try {
-      const { sendCertMagicLink } = await import("@/app/_actions/auth");
-      const res = await sendCertMagicLink(email, name);
-      if ("error" in res) {
-        setError(res.error);
-      } else {
-        setSent(true);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t("generic_send_error"));
-    } finally {
-      setSending(false);
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const claim = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) return;
-    await send();
-  };
-
-  const editEmail = () => {
-    setSent(false);
-    setError(null);
-  };
-
-  const resend = async () => {
-    if (sending) return;
-    await send();
-    setResentFlash(true);
-    setTimeout(() => setResentFlash(false), 2500);
+    if (!clean) return;
+    const date = new Date().toLocaleDateString("sv"); // local day as YYYY-MM-DD
+    router.push(`/cert?${certificateQuery({ name: clean, date })}`);
   };
 
   return (
@@ -493,98 +461,37 @@ function CertificateEarned({
           transition={{ delay: 0.35, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 w-full max-w-3xl"
         >
-          <CertificateCard name={display} />
+          <CertificateCard name={clean || tHero("cert_name_placeholder")} nameDim={!clean} />
         </m.div>
 
-        {/* Claim form */}
-        {!sent ? (
-          <m.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.5 }}
-            className="mt-10 flex w-full max-w-md flex-col items-center gap-3"
-          >
-            <p className="caption text-bone-2">{t("claim_caption")}</p>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={40}
-              placeholder={t("name_placeholder")}
-              autoComplete="name"
-              required
-              className="hairline w-full bg-ink px-4 py-3 text-center font-mono text-sm text-bone outline-none placeholder:text-bone-3 focus:border-acid focus:bg-ink-2"
-            />
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("email_placeholder")}
-              autoComplete="email"
-              required
-              className="hairline w-full bg-ink px-4 py-3 text-center font-mono text-sm text-bone outline-none placeholder:text-bone-3 focus:border-acid focus:bg-ink-2"
-            />
-            {error ? (
-              <p className="caption text-blood">{error}</p>
-            ) : null}
-            <button
-              type="submit"
-              disabled={!canSubmit}
-              className="mt-2 inline-flex w-full items-center justify-center gap-3 bg-acid px-6 py-3 font-mono text-sm text-ink transition-transform hover:-translate-y-px disabled:opacity-50 disabled:hover:translate-y-0"
-            >
-              {sending ? t("submit_sending") : t("submit_idle")}
-            </button>
-            <p className="caption mt-2 max-w-xs text-center text-bone-3">
-              {t("no_password_note")}
-            </p>
-            <button
-              type="button"
-              onClick={onReplay}
-              className="caption mt-4 hover:text-acid"
-            >
-              {t("play_again_link")}
-            </button>
-          </m.form>
-        ) : (
-          <m.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mt-10 flex w-full max-w-md flex-col items-center gap-3 text-center"
-          >
-            <p className="caption-acid">{t("sent_eyebrow")}</p>
-            <p className="font-[family-name:var(--font-display-loaded)] text-3xl italic leading-tight sm:text-4xl">
-              {t("sent_title")}
-            </p>
-            <p className="font-mono text-sm leading-relaxed text-bone-2">
-              {t("sent_body_prefix")} <span className="text-bone">{email}</span>.
-              <br />
-              {t("sent_body_suffix")}
-            </p>
-            <p className="caption mt-2 text-bone-3">{t("sent_footnote")}</p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              <button
-                type="button"
-                onClick={resend}
-                disabled={sending}
-                className="caption hover:text-acid disabled:opacity-50"
-              >
-                {sending ? t("submit_sending") : resentFlash ? t("resend_done") : t("resend")}
-              </button>
-              <span aria-hidden className="text-bone-3">·</span>
-              <button
-                type="button"
-                onClick={editEmail}
-                className="caption hover:text-acid"
-              >
-                {t("edit_email")}
-              </button>
-            </div>
-            {error ? <p className="caption mt-2 text-blood">{error}</p> : null}
-          </m.div>
-        )}
+        <m.form
+          onSubmit={claim}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
+          className="mt-10 flex w-full max-w-md flex-col gap-3"
+        >
+          <label htmlFor="cert-name" className="text-sm text-bone-2">
+            {t("name_label")}
+          </label>
+          <input
+            id="cert-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={NAME_MAX}
+            autoComplete="name"
+            required
+            // 16px: anything smaller makes iOS zoom the page on focus.
+            className="hairline min-h-12 w-full bg-ink-2 px-4 text-base text-bone focus:border-acid"
+          />
+          <button type="submit" disabled={!clean} className={`${button.primary} w-full`}>
+            {t("claim")} <ArrowRight />
+          </button>
+          <p className="text-xs leading-relaxed text-bone-3">{t("claim_note")}</p>
+          <button type="button" onClick={onReplay} className={`${button.quiet} self-center`}>
+            {t("play_again_link")}
+          </button>
+        </m.form>
       </div>
     </m.main>
   );

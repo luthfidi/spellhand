@@ -23,7 +23,7 @@ const structuredData = {
       browserRequirements:
         "Requires JavaScript, a camera, and a modern browser (Chrome, Safari, Firefox, Edge).",
       description:
-        "Mobile-first remake of fingerspelling.xyz. Learn the 24 static ASL letters with on-device MediaPipe hand tracking and per-finger feedback. Magic-link auth and a shareable completion certificate.",
+        "Mobile-first remake of fingerspelling.xyz. Learn the 24 static ASL letters with on-device MediaPipe hand tracking and per-finger feedback. Finish the Challenge for a shareable certificate, no account needed.",
       url: SITE,
       offers: {
         "@type": "Offer",
