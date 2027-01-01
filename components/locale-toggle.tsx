@@ -1,42 +1,35 @@
 "use client";
 
 import { useTransition } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { setLocale } from "@/app/_actions/locale";
-import { LOCALES, type Locale } from "@/lib/i18n/config";
-import { cn } from "@/lib/utils";
+import { LOCALE_LABELS, LOCALES } from "@/lib/i18n/config";
+import clsx from "clsx";
 
-export function LocaleToggle({ className }: { className?: string }) {
-  const current = useLocale() as Locale;
+export function LocaleToggle() {
+  const t = useTranslations("common");
+  const current = useLocale();
   const [pending, startTransition] = useTransition();
 
   return (
-    <span className={cn("caption inline-flex items-center gap-1", className)}>
-      {LOCALES.map((loc, i) => {
-        const active = loc === current;
-        return (
-          <span key={loc} className="inline-flex items-center gap-1">
-            {i > 0 ? <span aria-hidden className="text-bone-3">/</span> : null}
-            <button
-              type="button"
-              onClick={() => {
-                if (active || pending) return;
-                startTransition(() => {
-                  setLocale(loc);
-                });
-              }}
-              aria-pressed={active}
-              disabled={pending}
-              className={cn(
-                "uppercase transition-colors",
-                active ? "text-acid" : "text-bone-3 hover:text-bone",
-              )}
-            >
-              {loc}
-            </button>
-          </span>
-        );
-      })}
-    </span>
+    <div role="group" aria-label={t("language")} className="flex text-sm uppercase">
+      {LOCALES.map((locale) => (
+        <button
+          key={locale}
+          type="button"
+          lang={locale}
+          aria-label={LOCALE_LABELS[locale]}
+          aria-pressed={locale === current}
+          disabled={pending}
+          onClick={() => startTransition(() => setLocale(locale))}
+          className={clsx(
+            "h-11 min-w-10 transition-colors",
+            locale === current ? "text-acid underline underline-offset-4" : "text-bone-2 hover:text-acid",
+          )}
+        >
+          {locale}
+        </button>
+      ))}
+    </div>
   );
 }

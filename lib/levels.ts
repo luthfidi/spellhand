@@ -54,12 +54,10 @@ export function levelFromParam(raw: string): LevelDef | null {
   return null;
 }
 
-/**
- * The final challenge: exam mode.
- * Pool: all 24 static letters. No reference image during play.
- * Completing all words earns the certificate.
- */
+/** The exam: all 24 letters from memory, no reference picture. */
 export const CHALLENGE = {
+  /** Share of letters that must be signed, not skipped, to earn the certificate. */
+  passPct: 80,
   pool: LETTERS.map((l) => l.code),
   words: [
     "ALPHABET",

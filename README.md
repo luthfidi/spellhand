@@ -16,13 +16,15 @@
 - **4 progressive levels** + a final memory-mode Challenge
 - **Real-time hand tracking** via MediaPipe `HandLandmarker` (21 keypoints, runs entirely in the browser)
 - **Rule-based classifier**: one TypeScript function per letter; no trained model; checked against real hands with `npm test`
-- **Per-finger sub-check overlay**: when you're off, you see *which finger* is wrong
-- **Right- / left-handed** toggle that mirrors detection logic, not just the video
+- **Per-finger feedback**: the wrong finger turns grey, and one line says what to change ("Bend your index finger")
+- **Practice any letter** on its own; the camera keeps running while you move between letters
+- **Progress on your device**: matched letters and best results are kept in `localStorage`, nowhere else
+- **Right- and left-handed**: the drawings and the framing turn to match
 - **Shareable certificate** with its own page, link preview and downloadable image. It lives entirely in its link, so there is no sign-up and nothing is stored
 - **Localized** in English and Bahasa Indonesia (`next-intl`)
 - **Installable** as a PWA (manifest + adaptive icons; offline support deferred)
-- **Accessibility**: `prefers-reduced-motion` respected, live regions for hints, AA-passing contrast
-- **Skip-letter escape hatch** after sustained struggle, and arrow-key navigation on the practice page
+- **Light and dark**, following the device until you choose
+- **Accessibility**: AA contrast in both themes, hints announced to screen readers, 44px touch targets, `prefers-reduced-motion` respected
 
 ## Quickstart
 
@@ -47,15 +49,14 @@ npm run dev                       # http://localhost:3000
 | Styling | **Tailwind CSS v4** (CSS-first `@theme`) |
 | Hand tracking | **`@mediapipe/tasks-vision`** (`HandLandmarker`) |
 | Classification | Custom rule-based module (pattern inspired by [`fingerpose`](https://github.com/andypotato/fingerpose)) |
-| Animation | **Motion** (`motion/react`) |
 | i18n | **`next-intl`** (English, Bahasa Indonesia) |
 | Hosting | Vercel |
 
 ## How it works
 
-MediaPipe `HandLandmarker` returns 21 landmark points per frame. For each of the 24 static ASL letters, [`lib/recognition/asl/implemented.ts`](lib/recognition/asl/implemented.ts) defines a function that decomposes the handshape into independent per-finger sub-checks (curled, extended, angle, tip distance). Each sub-check is a boolean; confidence is `passed / total`. A letter "locks in" when every check passes for a few consecutive frames.
+MediaPipe `HandLandmarker` returns 21 landmark points per frame. For each of the 24 static ASL letters, [`lib/recognition/rules.ts`](lib/recognition/rules.ts) has a function that splits the handshape into small yes/no checks (how far a finger reaches, how much it curls, how close the thumb is). Lengths are measured in palms, so hand size, distance and left or right cancel out. Each check names its fingers and the hint to show when it fails. [`coach.ts`](lib/recognition/coach.ts) turns the noisy per-frame answers into one steady instruction, and the letter counts once the whole shape is held for 0.6 seconds.
 
-This is rule-based on purpose: no model bundle beyond MediaPipe's hand tracker, and every letter can be read and debugged in plain TypeScript. Add `?debug=1` to see each check pass or fail live.
+This is rule-based on purpose: no model bundle beyond MediaPipe's hand tracker, and every letter can be read and debugged in plain TypeScript.
 
 The thresholds were set by measuring real hands from three public datasets ([sid220/asl-now-fingerspelling](https://huggingface.co/datasets/sid220/asl-now-fingerspelling), [EitanG98/asl_letters](https://huggingface.co/datasets/EitanG98/asl_letters), [ronibandini/AmericanSignLanguage](https://huggingface.co/datasets/ronibandini/AmericanSignLanguage)). On the half that was kept aside, the rules accept 89% of correct webcam signs and 91% of correct photos. P, Q and M are the weakest letters. `npm test` replays 192 of those hands.
 
@@ -64,31 +65,22 @@ The thresholds were set by measuring real hands from three public datasets ([sid
 ## Project structure
 
 ```
-app/                          # Next.js App Router
-  _stages/                    # hero, level-select, level-intro, play, challenge
-  _actions/                   # server action (locale)
-  levels/ play/ practice/     # progression + practice modes
-  challenge/                  # final exam
+app/
+  page.tsx                    # home, with a demo that plays itself
+  levels/ play/ challenge/    # pick a level, spell its words, take the exam
+  practice/                   # one letter at a time
   cert/                       # certificate page + its PNG (next/og)
-  manifest.ts robots.ts       # PWA + SEO file-based metadata
-  sitemap.ts apple-icon.tsx
 components/
-  camera/ feedback/           # video, overlay, gate, confidence ring
-  reference/ specimen/        # in-game refs + landing cards
-  onboard/                    # hand-preference modal (first-visit)
-  motion-provider.tsx         # MotionConfig (respects reduced-motion)
-  error-boundary.tsx          # render-error recovery UI
-  debug/                      # ?debug=1 sub-check panel
+  camera/                     # video, hand drawing, instruction bar, camera errors
+  drill/                      # the full-screen layout the three drills share
+  home/
 lib/
   mediapipe/                  # camera + HandLandmarker lifecycle
-  recognition/rules.ts        # one rule per letter
+  recognition/                # pose.ts measures, rules.ts judges, coach.ts instructs
+  spelling.ts progress.ts     # position in a word list, what the device remembers
   certificate.ts              # reads and writes a certificate link
-  i18n/                       # next-intl messages + hint translator
-  hooks/                      # use-hand-preference, use-warm-mediapipe
-  letters.ts levels.ts        # static catalogue
-  letter-display.ts           # per-letter mirror/rotation hints
-  timings.ts                  # shared gameplay timing constants
-public/letters/asl/           # a.svg .. y.svg (Wikimedia, PD)
+  i18n/messages/              # English and Indonesian
+public/letters/asl/           # a.svg .. y.svg (Wikimedia, public domain)
 ```
 
 ## Privacy
@@ -107,7 +99,6 @@ All hand tracking runs in the browser; no video frame ever leaves the device. Th
 - [fingerspelling.xyz](https://fingerspelling.xyz) by [DEPT®](https://www.deptagency.com/case/a-pioneering-approach-to-teaching-the-sign-language-alphabet/) and the American Society for Deaf Children: the inspiration
 - [MediaPipe](https://developers.google.com/mediapipe): hand tracking
 - [`fingerpose`](https://github.com/andypotato/fingerpose): gesture-rule pattern
-- [Motion](https://motion.dev)
 - ASL letter SVGs from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:American_manual_alphabet), public domain
 
 ## License

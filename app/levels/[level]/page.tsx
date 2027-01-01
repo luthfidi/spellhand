@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { LEVEL_NUMBERS, levelFromParam } from "@/lib/levels";
-import { LevelIntroClient } from "./level-intro-client";
+import { LevelIntro } from "./level-intro";
 
 export function generateStaticParams() {
   return LEVEL_NUMBERS.map((n) => ({ level: String(n) }));
@@ -10,5 +10,5 @@ export default async function LevelIntroPage({ params }: { params: Promise<{ lev
   const { level: raw } = await params;
   const lv = levelFromParam(raw);
   if (!lv) notFound();
-  return <LevelIntroClient level={lv.number} />;
+  return <LevelIntro level={lv.number} />;
 }

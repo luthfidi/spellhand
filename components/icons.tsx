@@ -32,3 +32,9 @@ export const Check = () => (
     <path d="m3 8.5 3.25 3.25L13 5" />
   </Icon>
 );
+export const Contrast = () => (
+  <Icon>
+    <circle cx="8" cy="8" r="5.75" />
+    <path d="M8 2.25a5.75 5.75 0 0 1 0 11.5z" fill="currentColor" stroke="none" />
+  </Icon>
+);

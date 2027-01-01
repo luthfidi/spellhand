@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LevelsClient } from "./levels-client";
+import { Levels } from "./levels";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata");
@@ -16,5 +16,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function LevelsPage() {
-  return <LevelsClient />;
+  return <Levels />;
 }

@@ -2,7 +2,9 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { formatCertificateDate } from "@/lib/certificate";
-import { cn } from "@/lib/utils";
+import clsx from "clsx";
+
+const SMALL = "text-[0.625rem] leading-relaxed tracking-[0.08em] text-bone-3 uppercase sm:text-xs";
 
 const CORNERS = [
   "left-2 top-2 sm:left-3 sm:top-3",
@@ -39,36 +41,35 @@ export function CertificateCard({
   return (
     <div
       data-theme="dark"
-      className={cn(
-        "hairline relative aspect-[4/3] w-full bg-ink-2 p-4 sm:p-10",
+      className={clsx(
+        "relative aspect-[4/3] w-full border border-rule bg-ink-2 p-4 sm:p-10",
         className,
       )}
     >
-      <div className="hairline-soft absolute inset-2 sm:inset-5" aria-hidden />
+      <div className="absolute inset-2 border border-rule sm:inset-5" aria-hidden />
       {CORNERS.map((c) => (
         <span key={c} aria-hidden className={`absolute ${c} h-1.5 w-1.5 bg-acid`} />
       ))}
       <div className="relative flex h-full flex-col items-center justify-center px-2 text-center sm:px-0">
-        <p className="caption-acid text-[10px] sm:text-xs">Spellhand</p>
-        {/* Explicit text-bone — without it, `color` would be inherited from
-            <body> (page theme) and stay dark on the card's forced-dark surface. */}
-        <p className="mt-2 font-[family-name:var(--font-display-loaded)] text-2xl italic leading-tight text-bone sm:mt-3 sm:text-5xl">
+        <p className="text-[0.625rem] tracking-[0.18em] text-acid uppercase sm:text-xs">Spellhand</p>
+        {/* text-bone is needed: an inherited colour keeps the page's theme. */}
+        <p className="mt-2 font-display text-2xl italic leading-tight text-bone sm:mt-3 sm:text-5xl">
           {t("title_line_1")}
           <br />
           {t("title_line_2")}
         </p>
-        <p className="caption mt-4 text-bone-3 sm:mt-6">{t("awarded_to")}</p>
+        <p className={`${SMALL} mt-4 sm:mt-6`}>{t("awarded_to")}</p>
         <p
-          className={cn(
-            "mt-1 font-[family-name:var(--font-display-loaded)] text-xl italic sm:text-3xl",
+          className={clsx(
+            "mt-1 font-display text-xl italic sm:text-3xl",
             nameDim ? "text-bone-2" : "text-bone",
           )}
         >
           {name}
         </p>
-        <p className="caption mt-4 max-w-xs text-bone-3 sm:mt-6">{t("subtitle")}</p>
+        <p className={`${SMALL} mt-4 max-w-xs sm:mt-6`}>{t("subtitle")}</p>
         {date ? (
-          <p className="caption mt-3 text-bone-3 sm:mt-4">{formatCertificateDate(date, locale)}</p>
+          <p className={`${SMALL} mt-3 sm:mt-4`}>{formatCertificateDate(date, locale)}</p>
         ) : null}
       </div>
     </div>

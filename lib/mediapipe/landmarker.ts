@@ -32,3 +32,8 @@ export function loadHandLandmarker(): Promise<HandLandmarker> {
   });
   return shared;
 }
+
+/** Drop a landmarker that stopped working, so the next load builds a new one. */
+export function forgetHandLandmarker() {
+  shared = null;
+}

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LEVEL_NUMBERS, levelFromParam } from "@/lib/levels";
-import { PlayClient } from "./play-client";
+import { LevelDrill } from "./level-drill";
 
 export function generateStaticParams() {
   return LEVEL_NUMBERS.map((n) => ({ level: String(n) }));
@@ -34,5 +34,5 @@ export default async function PlayPage({ params }: Params) {
   const { level: raw } = await params;
   const lv = levelFromParam(raw);
   if (!lv) notFound();
-  return <PlayClient level={lv.number} />;
+  return <LevelDrill level={lv.number} />;
 }

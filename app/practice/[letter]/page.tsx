@@ -1,43 +1,34 @@
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LETTERS, LETTER_BY_CODE, type LetterCode } from "@/lib/letters";
-import { PracticeSession } from "./practice-session";
+import { notFound } from "next/navigation";
+import { isLetter, LETTERS } from "@/lib/letters";
+import { Practice } from "./practice";
+
+type Props = PageProps<"/practice/[letter]">;
 
 export function generateStaticParams() {
-  return LETTERS.map((l) => ({ letter: l.code.toLowerCase() }));
+  return LETTERS.map(({ code }) => ({ letter: code.toLowerCase() }));
 }
 
-interface Params {
-  params: Promise<{ letter: string }>;
+async function letterFrom(params: Props["params"]) {
+  const code = (await params).letter.toUpperCase();
+  return isLetter(code) ? code : null;
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { letter } = await params;
-  const code = letter.toUpperCase() as LetterCode;
-  const meta = LETTER_BY_CODE[code];
-  if (!meta) return {};
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const letter = await letterFrom(params);
+  if (!letter) return {};
   const t = await getTranslations("metadata");
-  const title = t("practice_title", { letter: meta.code });
-  const description = t("practice_description", {
-    letter: meta.code,
-    nato: meta.nato,
-  });
-
+  const shape = (await getTranslations("shapes"))(letter);
   return {
-    title,
-    description,
-    openGraph: { title, description, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
-    alternates: { canonical: `/practice/${meta.code.toLowerCase()}` },
+    title: t("practice_title", { letter }),
+    description: t("practice_description", { letter, shape }),
+    alternates: { canonical: `/practice/${letter.toLowerCase()}` },
   };
 }
 
-export default async function PracticeLetterPage({ params }: Params) {
-  const { letter } = await params;
-  const code = letter.toUpperCase() as LetterCode;
-  const meta = LETTER_BY_CODE[code];
-  if (!meta) notFound();
-  return <PracticeSession meta={meta} />;
+export default async function PracticePage({ params }: Props) {
+  const letter = await letterFrom(params);
+  if (!letter) notFound();
+  return <Practice first={letter} />;
 }

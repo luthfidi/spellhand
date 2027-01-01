@@ -4,8 +4,6 @@ import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { THEME_COOKIE, isTheme } from "@/lib/theme";
-import { ErrorBoundary } from "@/components/error-boundary";
-import { MotionProvider } from "@/components/motion-provider";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import "./globals.css";
 
@@ -55,8 +53,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1a1612" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f0e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0604" },
+    { media: "(prefers-color-scheme: light)", color: "#f0ece4" },
   ],
   colorScheme: "light dark",
   width: "device-width",
@@ -87,9 +85,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-svh overflow-x-clip antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <MotionProvider>
-            <ErrorBoundary>{children}</ErrorBoundary>
-          </MotionProvider>
+          {children}
         </NextIntlClientProvider>
         <ServiceWorkerRegister />
       </body>
