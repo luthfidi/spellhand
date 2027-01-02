@@ -39,9 +39,10 @@ export function Demo() {
       const checks = checkLetter(DEMO_WORD[letter] as LetterCode, hand, 1);
       const ctx = prepare(canvas);
       if (ctx) {
-        // Every pose fits in 2.5 palms across and 2.15 up from the wrist.
+        // Every pose fits in 2.5 palms across and 2.15 up from the wrist. The
+        // hands lean left of the wrist (from -1.38 to 0.76 palms), hence the shift.
         const palm = Math.min(canvas.clientWidth / 2.5, canvas.clientHeight / 2.15);
-        const x = canvas.clientWidth / 2 + palm * 0.15;
+        const x = canvas.clientWidth / 2 + palm * 0.31;
         const y = canvas.clientHeight - palm * 0.08;
         paintHand(ctx, (i) => [x + hand[i].x * palm, y + hand[i].y * palm], checks, palm * 0.045);
       }
